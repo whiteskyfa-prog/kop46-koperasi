@@ -1,0 +1,10 @@
+{
+  "name": "Remix Kop46 - Koperasi Sekolah Modern SMKN 46 Jakarta",
+  "description": "Sistem Web \u0026 PWA Koperasi Sekolah Modern SMKN 46 Jakarta: POS Kasir, E-Wallet Siswa, Katalog Pre-Order, Manajemen Inventaris, \u0026 Audit Ledger Keuangan.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

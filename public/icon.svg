@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="kWhite" x1="15%" y1="88%" x2="88%" y2="10%">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="lockOrange" x1="56%" y1="74%" x2="80%" y2="34%">
+      <stop offset="0%" stop-color="#EA580C" />
+      <stop offset="55%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bgGrad)" />
+  <g transform="translate(56, 56) scale(4)">
+    <path d="M17 12 H37 V43 L66 12 H88 L50 51 L86 88 H63 L37 61 V88 H17 V12 Z" stroke="url(#kWhite)" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+    <path d="M27 42 V24" stroke="url(#kWhite)" stroke-width="3" stroke-linecap="round" />
+    <circle cx="27" cy="20" r="3.2" stroke="url(#kWhite)" stroke-width="2.4" fill="none" />
+    <path d="M17 44 H11" stroke="url(#kWhite)" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="8.5" cy="44" r="2.8" stroke="url(#kWhite)" stroke-width="2.3" fill="none" />
+    <path d="M27 88 V76" stroke="url(#kWhite)" stroke-width="3" stroke-linecap="round" />
+    <circle cx="27" cy="72" r="3.2" stroke="url(#kWhite)" stroke-width="2.4" fill="none" />
+    <path d="M27 52 L66 23" stroke="url(#kWhite)" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="69" cy="21" r="3" stroke="url(#kWhite)" stroke-width="2.2" fill="none" />
+    <path d="M44 59 L66 78" stroke="url(#kWhite)" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="69" cy="80" r="3" stroke="url(#kWhite)" stroke-width="2.2" fill="none" />
+    <path d="M61 48 V41 C61 36.2 64.8 33 69 33 C72.6 33 75.5 35.2 76.4 38.5" stroke="url(#lockOrange)" stroke-width="4" stroke-linecap="round" fill="none" />
+    <rect x="57" y="48" width="24" height="21" rx="5" fill="url(#lockOrange)" />
+    <circle cx="69" cy="56.5" r="2.4" fill="#0F172A" />
+    <path d="M67.8 58 L70.2 58 L70.7 63.5 H67.3 Z" fill="#0F172A" />
+  </g>
+</svg>

@@ -1,0 +1,627 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef2ff;
+    --primary-ring: rgba(79, 70, 229, 0.35);
+    --primary-rgb: 79, 70, 229;
+    --color-primary: #4f46e5;
+    --color-primary-hover: #4338ca;
+    --color-primary-light: #eef2ff;
+    --color-accent: #06b6d4;
+    --color-bg: #f8fafc;
+    --color-card: #ffffff;
+    --color-text: #0f172a;
+    --color-border: #e2e8f0;
+  }
+
+  html,
+  body {
+    max-width: 100vw;
+    min-height: 100%;
+    overflow-x: clip;
+    overflow-y: auto;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  aside,
+  header,
+  nav,
+  main,
+  footer,
+  section,
+  div,
+  button,
+  input,
+  select,
+  textarea {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+}
+
+/* Dynamic Primary Accent Utilities linked directly to :root CSS variables */
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+.hover\:bg-primary-hover:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.border-primary {
+  border-color: var(--primary) !important;
+}
+
+.focus\:border-primary:focus {
+  border-color: var(--primary) !important;
+}
+
+.focus\:ring-primary:focus {
+  --tw-ring-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-ring) !important;
+}
+
+.shadow-primary {
+  box-shadow: 0 4px 14px 0 rgba(var(--primary-rgb), 0.35) !important;
+}
+
+.bg-primary-light {
+  background-color: var(--primary-light) !important;
+}
+
+/* Floating Animations for Kop46 background commodities */
+@keyframes kopFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-22px) rotate(6deg) scale(1.05);
+  }
+}
+
+@keyframes kopFloatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(22px) rotate(-8deg) scale(0.96);
+  }
+}
+
+@keyframes kopFloatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(-16px) rotate(-6deg) scale(1.04);
+  }
+  66% {
+    transform: translateY(14px) rotate(4deg) scale(0.97);
+  }
+}
+
+.animate-kop-float-1 {
+  animation: kopFloat 6s ease-in-out infinite;
+}
+.animate-kop-float-2 {
+  animation: kopFloatReverse 7.5s ease-in-out infinite;
+}
+.animate-kop-float-3 {
+  animation: kopFloatSlow 8s ease-in-out infinite;
+}
+.animate-kop-float-4 {
+  animation: kopFloat 5.5s ease-in-out infinite 1s;
+}
+.animate-kop-float-5 {
+  animation: kopFloatReverse 6.8s ease-in-out infinite 0.6s;
+}
+.animate-kop-float-6 {
+  animation: kopFloatSlow 7.2s ease-in-out infinite 1.4s;
+}
+.animate-kop-float-7 {
+  animation: kopFloat 6.4s ease-in-out infinite 0.8s;
+}
+.animate-kop-float-8 {
+  animation: kopFloatReverse 8.2s ease-in-out infinite 1.8s;
+}
+
+/* =========================================================================
+   GALAXY GLOW & FLOATING CARD ANIMATIONS (THEME SWITCHER)
+   ========================================================================= */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-floating-card {
+  animation: float 3.2s ease-in-out infinite;
+}
+
+@keyframes galaxyPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.35), inset 0 0 12px rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(236, 72, 153, 0.55), inset 0 0 20px rgba(168, 85, 247, 0.35);
+  }
+}
+
+.animate-galaxy-glow {
+  animation: galaxyPulse 3.8s ease-in-out infinite;
+}
+
+/* =========================================================================
+   3D FLOATING & PARALLAX MOTION FOR LOGIN PRODUCT CUTOUTS
+   ========================================================================= */
+
+@keyframes floatCutout-1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) rotate(-2deg) scale(1.02);
+  }
+}
+
+@keyframes floatCutout-2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(8deg) scale(1);
+  }
+  50% {
+    transform: translateY(16px) rotate(3deg) scale(0.98);
+  }
+}
+
+@keyframes floatCutout-3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(6deg) scale(1);
+  }
+  50% {
+    transform: translateY(-15px) rotate(12deg) scale(1.03);
+  }
+}
+
+@keyframes floatCutout-4 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: translateY(15px) rotate(-11deg) scale(0.97);
+  }
+}
+
+.animate-cutout-1 {
+  animation: floatCutout-1 7.2s ease-in-out infinite;
+}
+
+.animate-cutout-2 {
+  animation: floatCutout-2 8.6s ease-in-out infinite 0.6s;
+}
+
+.animate-cutout-3 {
+  animation: floatCutout-3 6.9s ease-in-out infinite 1.2s;
+}
+
+.animate-cutout-4 {
+  animation: floatCutout-4 9.1s ease-in-out infinite 1.8s;
+}
+
+.animate-cutout-5 {
+  animation: floatCutout-1 8.2s ease-in-out infinite 2.2s;
+}
+
+.animate-cutout-6 {
+  animation: floatCutout-2 7.6s ease-in-out infinite 1.4s;
+}
+
+.animate-cutout-7 {
+  animation: floatCutout-3 8.8s ease-in-out infinite 0.8s;
+}
+
+.animate-cutout-8 {
+  animation: floatCutout-4 6.7s ease-in-out infinite 2s;
+}
+
+.cutout-floating-shadow {
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.28));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.cutout-floating-shadow:hover {
+  filter: drop-shadow(0 26px 32px rgba(0, 0, 0, 0.42));
+  transform: scale(1.08) !important;
+}
+
+.dark .cutout-floating-shadow {
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.65));
+}
+
+@keyframes float3D-1 {
+  0%, 100% {
+    transform: translateY(0px) rotate3d(1, 1, 0, 6deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate3d(1, 1, 0, -4deg);
+  }
+}
+
+@keyframes float3D-2 {
+  0%, 100% {
+    transform: translateY(0px) rotate3d(-1, 1, 0, -6deg);
+  }
+  50% {
+    transform: translateY(12px) rotate3d(-1, 1, 0, 4deg);
+  }
+}
+
+@keyframes float3D-3 {
+  0%, 100% {
+    transform: translateY(0px) rotate3d(1, -1, 0, -5deg);
+  }
+  50% {
+    transform: translateY(-13px) rotate3d(1, -1, 0, 5deg);
+  }
+}
+
+@keyframes float3D-4 {
+  0%, 100% {
+    transform: translateY(0px) rotate3d(-1, -1, 0, 6deg);
+  }
+  50% {
+    transform: translateY(13px) rotate3d(-1, -1, 0, -5deg);
+  }
+}
+
+.animate-float-3d-1 {
+  animation: float3D-1 7s ease-in-out infinite;
+}
+
+.animate-float-3d-2 {
+  animation: float3D-2 8.5s ease-in-out infinite 0.5s;
+}
+
+.animate-float-3d-3 {
+  animation: float3D-3 6.8s ease-in-out infinite 1s;
+}
+
+.animate-float-3d-4 {
+  animation: float3D-4 9.2s ease-in-out infinite 1.5s;
+}
+
+.animate-float-3d-5 {
+  animation: float3D-1 8s ease-in-out infinite 2s;
+}
+
+.animate-float-3d-6 {
+  animation: float3D-2 7.5s ease-in-out infinite 1.2s;
+}
+
+.animate-float-3d-7 {
+  animation: float3D-3 9s ease-in-out infinite 0.8s;
+}
+
+.animate-float-3d-8 {
+  animation: float3D-4 6.5s ease-in-out infinite 1.8s;
+}
+
+/* Custom Scrollbar for Theme Modal & Viewports */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.7);
+}
+
+/* =========================================================================
+   RESPONSIVE & ADAPTIVE SCROLLBAR (ALL SCREEN SIZES)
+   ========================================================================= */
+
+/* Global Touch Scrolling Optimization */
+html,
+body,
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Visible, Clean Modern Scrollbar Across Mobile, Tablet, Split-Screen & Desktop */
+html,
+body,
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dark,
+.dark *,
+html.dark,
+html.dark * {
+  scrollbar-color: #334155 transparent;
+}
+
+/* WebKit (Chrome, Safari, Edge) */
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track,
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Light Mode: Slate-300 with rounded-full */
+*::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Light Mode Hover: Slate-400 */
+*::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* Dark Mode: Slate-700 with rounded-full */
+.dark *::-webkit-scrollbar-thumb,
+html.dark::-webkit-scrollbar-thumb,
+body.dark::-webkit-scrollbar-thumb,
+:root.dark *::-webkit-scrollbar-thumb {
+  background-color: #334155;
+  border-radius: 9999px;
+}
+
+/* Dark Mode Hover: Slate-600 */
+.dark *::-webkit-scrollbar-thumb:hover,
+html.dark::-webkit-scrollbar-thumb:hover,
+body.dark::-webkit-scrollbar-thumb:hover,
+:root.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: #475569;
+}
+
+/* Utility class for explicitly scrollable elements */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: #334155 transparent;
+}
+
+/* Standalone Utility class to hide scrollbar if specifically requested */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Print styling for receipts and reports */
+@media print {
+  @page {
+    margin: 0;
+    size: 80mm auto;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Universal element hides for clean printing */
+  aside,
+  header,
+  nav,
+  footer,
+  .no-print,
+  button,
+  input,
+  select,
+  textarea,
+  .toast-container,
+  .floating-commodity {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /*
+   * THERMAL RECEIPT PRINT ISOLATION:
+   * When #thermal-receipt-printable is present or body has .printing-thermal-receipt:
+   * 1. Hide all elements on the page via visibility: hidden
+   * 2. Make only #thermal-receipt-printable and its children visible
+   * 3. Position #thermal-receipt-printable fixed at top-center of thermal paper roll (58mm/80mm)
+   */
+  body.printing-thermal-receipt *,
+  body:has(#thermal-receipt-printable) * {
+    visibility: hidden !important;
+  }
+
+  body.printing-thermal-receipt #thermal-receipt-printable,
+  body.printing-thermal-receipt #thermal-receipt-printable *,
+  body:has(#thermal-receipt-printable) #thermal-receipt-printable,
+  body:has(#thermal-receipt-printable) #thermal-receipt-printable * {
+    visibility: visible !important;
+  }
+
+  body.printing-thermal-receipt #thermal-receipt-printable,
+  body:has(#thermal-receipt-printable) #thermal-receipt-printable {
+    position: fixed !important;
+    left: 50% !important;
+    top: 0 !important;
+    transform: translateX(-50%) !important;
+    width: 76mm !important;
+    max-width: 80mm !important;
+    margin: 4mm auto !important;
+    padding: 6mm 4mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px dashed #333333 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: 'Courier New', Courier, monospace, ui-monospace !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    z-index: 99999999 !important;
+    display: block !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #thermal-receipt-printable * {
+    color: #000000 !important;
+    background: transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  #thermal-receipt-printable .border-dashed {
+    border-style: dashed !important;
+    border-color: #333333 !important;
+  }
+
+  #thermal-receipt-printable .border-dotted {
+    border-style: dotted !important;
+    border-color: #555555 !important;
+  }
+}
+
+/* Dynamic Announcement Header Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Mobile Safe-Area and PWA Utilities */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 1rem)) !important;
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0.5rem)) !important;
+}
+
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom, 0px) !important;
+}
+
+.mobile-bottom-offset {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.touch-target {
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+
+/* Custom Scrollbar for Horizontal Tables & Lists */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.1);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* PIN Error Shake Animation */
+@keyframes pinShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  15%, 45%, 75% {
+    transform: translateX(-8px);
+  }
+  30%, 60%, 90% {
+    transform: translateX(8px);
+  }
+}
+
+.animate-shake {
+  animation: pinShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Short-Viewport (< 650px height) Modal & Floating Safety Guard */
+@media (max-height: 650px) {
+  [role="dialog"],
+  .modal-card-safe {
+    max-height: calc(100dvh - 1rem) !important;
+    overflow-y: auto !important;
+  }
+}
+
+
